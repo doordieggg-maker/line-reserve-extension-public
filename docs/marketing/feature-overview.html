@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE Chat Preview Helper — 機能説明資料</title>
+<style>
+  :root {
+    --line-green: #06C755;
+    --line-green-dark: #05a648;
+    --accent: #2563eb;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --section-gap: 3rem;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, var(--line-green) 0%, #049c3e 100%);
+    color: #fff;
+    text-align: center;
+    padding: 4rem 2rem 3.5rem;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    margin-bottom: .6rem;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    font-weight: 400;
+    opacity: .92;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── Section ── */
+  section {
+    margin-top: var(--section-gap);
+  }
+  section > h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-left: 4px solid var(--line-green);
+    padding-left: .75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── Concept ── */
+  .concept {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    margin-top: 2.5rem;
+    font-size: 1.05rem;
+  }
+  .concept strong { color: var(--line-green-dark); }
+
+  /* ── Feature Card ── */
+  .feature-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--line-green);
+  }
+  .feature-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .feature-card h3 .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--line-green);
+    color: #fff;
+    border-radius: 8px;
+    font-size: .95rem;
+    flex-shrink: 0;
+  }
+
+  .feature-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: .8rem;
+    font-size: .95rem;
+  }
+  .feature-card th {
+    text-align: left;
+    width: 100px;
+    padding: .45rem .6rem;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  .feature-card td {
+    padding: .45rem .6rem;
+    border: 1px solid var(--border);
+  }
+
+  .feature-card .scene {
+    font-size: .9rem;
+    color: var(--text-light);
+    margin-top: .4rem;
+  }
+  .feature-card .scene b { color: var(--text); }
+
+  /* ── UI Customize ── */
+  .ui-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+  }
+  .ui-table th, .ui-table td {
+    padding: .6rem .8rem;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .ui-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+    white-space: nowrap;
+    width: 220px;
+  }
+
+  /* ── Steps ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .step {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    position: relative;
+  }
+  .step .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--line-green);
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: .6rem;
+  }
+  .step p {
+    font-size: .92rem;
+    line-height: 1.5;
+  }
+  .step-arrow {
+    display: none;
+  }
+
+  /* ── Spec Table ── */
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+  }
+  .spec-table th, .spec-table td {
+    padding: .55rem .8rem;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .spec-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+    width: 160px;
+    white-space: nowrap;
+  }
+
+  /* ── Before / After ── */
+  .ba-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+  }
+  .ba-table th {
+    padding: .6rem .8rem;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-weight: 700;
+  }
+  .ba-table th:first-child {
+    background: #fef2f2;
+    color: #b91c1c;
+    width: 50%;
+  }
+  .ba-table th:last-child {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+  .ba-table td {
+    padding: .55rem .8rem;
+    border: 1px solid var(--border);
+  }
+  .ba-table tr td:first-child {
+    background: #fffbfb;
+  }
+  .ba-table tr td:last-child {
+    background: #f8fdf9;
+    font-weight: 500;
+  }
+
+  /* ── Footer ── */
+  .footer-cta {
+    text-align: center;
+    margin: var(--section-gap) 0 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--line-green) 0%, #049c3e 100%);
+    border-radius: 12px;
+    color: #fff;
+  }
+  .footer-cta p {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .footer-cta .time {
+    margin-top: .4rem;
+    font-size: .95rem;
+    opacity: .9;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 1.2rem 2.5rem; }
+    .hero h1 { font-size: 1.6rem; }
+    .feature-card { padding: 1.4rem 1.2rem; }
+    .concept { padding: 1.4rem 1.2rem; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    .hero { padding: 2rem 1rem; }
+    .feature-card, .concept { box-shadow: none; border: 1px solid #ddd; }
+    body { font-size: 11pt; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ Hero ══════════════════ -->
+<header class="hero">
+  <h1>LINE Chat Preview Helper</h1>
+  <p class="subtitle">LINE公式アカウントの予約管理を、圧倒的に効率化する Chrome 拡張機能</p>
+</header>
+
+<div class="container">
+
+<!-- ══════════════════ Concept ══════════════════ -->
+<div class="concept">
+  <p>
+    LINE公式アカウント管理画面（chat.line.biz）上で動作し、
+    <strong>既読をつけずにメッセージ確認</strong>・<strong>AI による予約情報の自動抽出</strong>・<strong>キャスト別予約の一元管理</strong>を実現します。
+  </p>
+  <p style="margin-top:.6rem;">
+    日々の接客チャットから予約管理まで、すべてを LINE 画面上で完結。導入直後から業務スピードが変わります。
+  </p>
+</div>
+
+<!-- ══════════════════ Features ══════════════════ -->
+<section>
+  <h2>機能ハイライト</h2>
+
+  <!-- 1 -->
+  <div class="feature-card">
+    <h3><span class="icon">1</span> 既読をつけない メッセージプレビュー</h3>
+    <table>
+      <tr><th>概要</th><td>チャット一覧の行にマウスを乗せるだけで、受信メッセージの内容を即座にプレビュー</td></tr>
+      <tr><th>メリット</th><td>既読を通知せずに内容を把握でき、返信のタイミングを自由にコントロール</td></tr>
+      <tr><th>操作</th><td>マウスオーバーで表示 → マウスを外すと自動で閉じる</td></tr>
+    </table>
+    <p class="scene"><b>活用シーン:</b> 混雑時に全メッセージの優先度を瞬時に判断し、対応順を最適化。</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="feature-card">
+    <h3><span class="icon">2</span> AI 予約自動抽出（Gemini AI 連携）</h3>
+    <table>
+      <tr><th>概要</th><td>チャット履歴から日時・キャスト名・コース・指名種別を AI が自動抽出</td></tr>
+      <tr><th>メリット</th><td>手入力ゼロで予約情報が定型文に反映。ヒューマンエラーを大幅削減</td></tr>
+      <tr><th>操作</th><td>予約確定ボタンを押すだけ。抽出成功時はトースト通知で確認可能</td></tr>
+    </table>
+    <p class="scene"><b>活用シーン:</b> お客様との会話から予約内容を読み取り、{日時}{キャスト}{コース} を定型文に自動埋め込み。確認メッセージを数秒で送信。</p>
+  </div>
+
+  <!-- 3 -->
+  <div class="feature-card">
+    <h3><span class="icon">3</span> 1クリック定型文テンプレート</h3>
+    <table>
+      <tr><th>概要</th><td>よく使う定型文を画面下部にワンクリックボタンとして常時表示</td></tr>
+      <tr><th>メリット</th><td>定型文選択の手間を省き、応答スピードを飛躍的に向上</td></tr>
+      <tr><th>特徴</th><td>ドラッグ並び替え対応 / {名前} 自動置換 / API制限時の待機カウントダウン</td></tr>
+    </table>
+    <p class="scene"><b>活用シーン:</b> 予約確認・お礼・案内など頻出メッセージをボタン一つで送信。</p>
+  </div>
+
+  <!-- 4 -->
+  <div class="feature-card">
+    <h3><span class="icon">4</span> 予約管理モーダル</h3>
+    <table>
+      <tr><th>概要</th><td>キャスト別・日付別に全予約を一画面で一覧管理</td></tr>
+      <tr><th>メリット</th><td>予約状況の全体像を瞬時に把握。ダブルブッキングも自動検出</td></tr>
+      <tr><th>主な機能</th><td>本日/明日の常時表示 / 日付ごとの色分け / 終了予約の視覚区別 / 手動追加フォーム</td></tr>
+    </table>
+    <p class="scene"><b>活用シーン:</b> 全キャストの本日・明日の予約を一目で確認し、空き状況を即座に回答。</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="feature-card">
+    <h3><span class="icon">5</span> キャスト予約パネル</h3>
+    <table>
+      <tr><th>概要</th><td>チャット画面上部に、対象キャストの直近予約をポップアップ表示</td></tr>
+      <tr><th>メリット</th><td>チャット中のお客様と会話しながら、空き時間を即確認</td></tr>
+      <tr><th>特徴</th><td>現在の顧客をハイライト / 空き時間を自動計算・可視化 / スクロール対応</td></tr>
+    </table>
+    <p class="scene"><b>活用シーン:</b> お客様から「今日空いてますか？」と聞かれた瞬間、画面上で空き枠をチェック。</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="feature-card">
+    <h3><span class="icon">6</span> ポータル シフト自動同期</h3>
+    <table>
+      <tr><th>概要</th><td>ポータルサイトからキャストのシフト情報を自動取得・反映</td></tr>
+      <tr><th>メリット</th><td>シフト転記作業が不要。常に最新のシフト情報で予約受付が可能</td></tr>
+      <tr><th>特徴</th><td>ページ読込時の自動実行 / 今日・明日を並列取得 / 深夜跨ぎ対応</td></tr>
+    </table>
+    <p class="scene"><b>活用シーン:</b> 出勤情報をポータルに登録するだけで、拡張機能側に自動反映。転記ミスゼロ。</p>
+  </div>
+
+  <!-- 7 -->
+  <div class="feature-card">
+    <h3><span class="icon">7</span> AI 自動サジェスト</h3>
+    <table>
+      <tr><th>概要</th><td>チャット履歴をリアルタイム解析し、最短空き時間を自動入力</td></tr>
+      <tr><th>メリット</th><td>予約受付時の確認作業を大幅短縮</td></tr>
+      <tr><th>特徴</th><td>キャスト切替時のキャッシュ即時復元 / 同一顧客の別キャスト予約も表示</td></tr>
+    </table>
+    <p class="scene"><b>活用シーン:</b> チャットを開いた瞬間、そのお客様に提案すべき空き時間が自動表示。</p>
+  </div>
+
+  <!-- 8 -->
+  <div class="feature-card">
+    <h3><span class="icon">8</span> ダブルブッキング防止</h3>
+    <table>
+      <tr><th>概要</th><td>予約時間の重複を自動検出し、赤枠 + 警告バッジで即座に通知</td></tr>
+      <tr><th>メリット</th><td>予約ミスによるクレーム・機会損失を未然に防止</td></tr>
+      <tr><th>対応箇所</th><td>予約管理モーダル / キャスト予約パネル 両方で検出</td></tr>
+    </table>
+  </div>
+
+  <!-- 9 -->
+  <div class="feature-card">
+    <h3><span class="icon">9</span> コース時間の提案型警告</h3>
+    <table>
+      <tr><th>概要</th><td>予約入力中にシフト終了時間との整合性をリアルタイムチェック</td></tr>
+      <tr><th>警告例</th><td>「初指名60分超」注意喚起 / 「シフト終了まであと○分」提案</td></tr>
+      <tr><th>特徴</th><td>保存をブロックしない設計 — 現場判断を最優先</td></tr>
+    </table>
+  </div>
+
+  <!-- 10 -->
+  <div class="feature-card">
+    <h3><span class="icon">10</span> 予約満了トグル</h3>
+    <table>
+      <tr><th>概要</th><td>キャストごとに「受付中 / 満了」をワンクリックで切替</td></tr>
+      <tr><th>メリット</th><td>満了状態を視覚的に即把握（赤背景表示）</td></tr>
+      <tr><th>特徴</th><td>翌日自動リセット / 予約削除時に自動で受付中に復帰</td></tr>
+    </table>
+  </div>
+
+  <!-- 11 -->
+  <div class="feature-card">
+    <h3><span class="icon">11</span> 予約データ同期</h3>
+    <table>
+      <tr><th>概要</th><td>チャット一覧を自動スキャンし、過去3日間の予約データを一括取り込み</td></tr>
+      <tr><th>メリット</th><td>見落としていた予約も自動で拾い上げ</td></tr>
+      <tr><th>特徴</th><td>重複チェック付き / 完了後に元のチャットへ自動復帰</td></tr>
+    </table>
+  </div>
+
+  <!-- 12 -->
+  <div class="feature-card">
+    <h3><span class="icon">12</span> キャンセル文脈検出</h3>
+    <table>
+      <tr><th>概要</th><td>キャンセル・当欠メッセージを自動検出し、削除済み予約の再登録を防止</td></tr>
+      <tr><th>メリット</th><td>同期時の誤登録を自動的に回避</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════ UI Customize ══════════════════ -->
+<section>
+  <h2>UI カスタマイズ機能</h2>
+  <table class="ui-table">
+    <tr><th>チャット文字倍率コントロール</th><td>50%〜200% の範囲で10%刻みに調整。設定は自動保存</td></tr>
+    <tr><th>サイドバー幅リサイズ</th><td>チャット一覧の幅をドラッグで自在に変更（52px〜500px）</td></tr>
+    <tr><th>左ナビ・ヘッダー自動折りたたみ</th><td>不要なUIを自動で折りたたみ、チャットエリアを最大化。ホバーで展開</td></tr>
+  </table>
+</section>
+
+<!-- ══════════════════ Steps ══════════════════ -->
+<section>
+  <h2>導入フロー</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <p>ZIP ダウンロード<br>&amp; 解凍</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <p>Chrome に拡張機能として読み込み</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <p>設定パネルで<br>API キー &amp; ポータル URL を入力</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <p>LINE 管理画面をリロード<br>→ 即日稼働</p>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:1rem; color:var(--text-light); font-size:.95rem;">
+    所要時間：約5分 — 専門知識不要、すぐに使い始められます。
+  </p>
+</section>
+
+<!-- ══════════════════ Spec ══════════════════ -->
+<section>
+  <h2>技術仕様</h2>
+  <table class="spec-table">
+    <tr><th>動作環境</th><td>Google Chrome（Manifest V3 対応）</td></tr>
+    <tr><th>対象サイト</th><td>LINE公式アカウント管理画面（chat.line.biz）</td></tr>
+    <tr><th>AI エンジン</th><td>Google Gemini API</td></tr>
+    <tr><th>データ保存</th><td>Chrome Storage API（ローカル保存・タブ間同期）</td></tr>
+    <tr><th>外部通信</th><td>Gemini API / ポータルサイト（CORS対応済み）</td></tr>
+    <tr><th>構成ファイル</th><td>manifest.json / content.js / background.js / api-probe.js</td></tr>
+  </table>
+</section>
+
+<!-- ══════════════════ Before / After ══════════════════ -->
+<section>
+  <h2>まとめ — 導入効果</h2>
+  <table class="ba-table">
+    <thead>
+      <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>メッセージを開いて既読がつく</td><td>既読ゼロでメッセージ内容を確認</td></tr>
+      <tr><td>予約情報を目視で読み取り、手入力</td><td>AI が自動抽出 → 定型文に自動反映</td></tr>
+      <tr><td>シフト表を見ながら手動転記</td><td>ポータルから自動同期</td></tr>
+      <tr><td>ダブルブッキングに気づかない</td><td>リアルタイムで自動検出・警告</td></tr>
+      <tr><td>空き時間を手動計算</td><td>AI が最短空き時間を自動提案</td></tr>
+      <tr><td>複数画面を行き来して予約管理</td><td>LINE 画面上で一元管理</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════════════ Footer CTA ══════════════════ -->
+<div class="footer-cta">
+  <p>LINE Chat Preview Helper は、接客の質とスピードを同時に引き上げる、現場特化型の業務効率化ツールです。</p>
+  <p class="time">導入わずか5分 — 今日から業務が変わります。</p>
+</div>
+
+</div><!-- /.container -->
+</body>
+</html>
