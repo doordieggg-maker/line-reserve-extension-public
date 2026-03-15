@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE Chat Preview Helper — スタッフ操作マニュアル</title>
+<style>
+  :root {
+    --green: #06C755;
+    --green-dark: #049c3e;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --orange: #d97706;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .header h1 { font-size: 1.9rem; font-weight: 800; }
+  .header .badge {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .2rem .7rem;
+    border-radius: 999px;
+    margin-bottom: .5rem;
+  }
+  .header p { opacity: .85; font-size: .95rem; margin-top: .3rem; }
+
+  /* ── Layout ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    margin-top: 2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .toc h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: .8rem; color: var(--green-dark); }
+  .toc ol { padding-left: 1.4rem; }
+  .toc li { margin-bottom: .3rem; font-size: .93rem; }
+  .toc a { color: var(--blue); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .sub { list-style: none; padding-left: 1.2rem; margin-top: .2rem; }
+  .toc .sub li::before { content: "─ "; color: #94a3b8; }
+
+  /* ── Section ── */
+  .section {
+    margin-top: 2.5rem;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 2rem 2.2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .section h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    padding-bottom: .6rem;
+    border-bottom: 3px solid var(--green);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .section h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 8px;
+    font-size: .85rem;
+    flex-shrink: 0;
+  }
+  .section h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1.2rem 0 .5rem;
+    color: #334155;
+  }
+
+  /* ── Steps ── */
+  .steps-list {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: .6rem 0 .8rem;
+  }
+  .steps-list li {
+    counter-increment: step;
+    position: relative;
+    padding: .5rem 0 .5rem 2.8rem;
+    border-left: 2px solid #e2e8f0;
+    margin-left: 14px;
+  }
+  .steps-list li:last-child { border-left-color: transparent; }
+  .steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: -11px; top: .45rem;
+    width: 22px; height: 22px;
+    background: var(--green);
+    color: #fff;
+    border-radius: 50%;
+    font-size: .75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Key ── */
+  kbd {
+    display: inline-block;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: .1rem .4rem;
+    font-size: .85em;
+    font-family: inherit;
+    box-shadow: 0 1px 0 #cbd5e1;
+  }
+
+  /* ── Tip / Warning / Note ── */
+  .tip, .warn, .note {
+    border-radius: 8px;
+    padding: .7rem 1rem;
+    margin: .8rem 0;
+    font-size: .92rem;
+  }
+  .tip  { background: #f0fdf4; border-left: 4px solid var(--green); }
+  .warn { background: #fef3c7; border-left: 4px solid var(--orange); }
+  .note { background: #eff6ff; border-left: 4px solid var(--blue); }
+
+  /* ── Table ── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+    margin: .6rem 0;
+  }
+  .info-table th, .info-table td {
+    padding: .5rem .7rem;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .info-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+    white-space: nowrap;
+    width: 140px;
+  }
+
+  /* ── Badge ── */
+  .badge-green { background: #d1fae5; color: #065f46; padding: .15rem .5rem; border-radius: 4px; font-size: .82rem; font-weight: 600; }
+  .badge-pink  { background: #fce7f3; color: #9d174d; padding: .15rem .5rem; border-radius: 4px; font-size: .82rem; font-weight: 600; }
+  .badge-red   { background: #fee2e2; color: #991b1b; padding: .15rem .5rem; border-radius: 4px; font-size: .82rem; font-weight: 600; }
+  .badge-blue  { background: #dbeafe; color: #1e40af; padding: .15rem .5rem; border-radius: 4px; font-size: .82rem; font-weight: 600; }
+  .badge-gray  { background: #f1f5f9; color: #475569; padding: .15rem .5rem; border-radius: 4px; font-size: .82rem; font-weight: 600; }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .header { padding: 2rem 1rem; }
+    .header h1 { font-size: 1.4rem; }
+    .section { padding: 1.4rem 1.2rem; }
+  }
+  @media print {
+    .section { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .header { padding: 1.5rem 1rem; }
+    body { font-size: 10.5pt; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <span class="badge">STAFF MANUAL</span>
+  <h1>LINE Chat Preview Helper 操作マニュアル</h1>
+  <p>全機能の使い方を画面別にわかりやすく解説</p>
+</header>
+
+<div class="container">
+
+<!-- ════════════ TOC ════════════ -->
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#setup">初期設定（API キー・ポータル連携）</a></li>
+    <li><a href="#preview">メッセージプレビュー（既読をつけない確認）</a></li>
+    <li><a href="#ai-extract">AI 予約自動抽出</a></li>
+    <li><a href="#template">定型文テンプレート</a></li>
+    <li><a href="#modal">予約管理モーダル</a></li>
+    <li><a href="#cast-panel">キャスト予約パネル</a></li>
+    <li><a href="#shift-sync">ポータル シフト自動同期</a></li>
+    <li><a href="#ai-suggest">AI 自動サジェスト</a></li>
+    <li><a href="#double-booking">ダブルブッキング防止</a></li>
+    <li><a href="#course-warn">コース時間の警告</a></li>
+    <li><a href="#full-toggle">予約満了トグル</a></li>
+    <li><a href="#data-sync">予約データ同期</a></li>
+    <li><a href="#cancel-detect">キャンセル文脈検出</a></li>
+    <li><a href="#ui-custom">UI カスタマイズ</a></li>
+    <li><a href="#trouble">トラブルシューティング</a></li>
+  </ol>
+</nav>
+
+<!-- ════════════ 1. 初期設定 ════════════ -->
+<div class="section" id="setup">
+  <h2><span class="num">1</span> 初期設定</h2>
+  <p>拡張機能を使い始める前に、以下の初期設定を行います。</p>
+
+  <h3>設定パネルの開き方</h3>
+  <p>LINE管理画面の<strong>左下にある ⚙️ アイコン</strong>をクリックすると設定パネルが開きます。</p>
+
+  <h3>Gemini API キーの設定</h3>
+  <ol class="steps-list">
+    <li>設定パネルの「API キー」欄に、Google AI Studio で取得した API キーを貼り付けます。</li>
+    <li>「🔍 使えるモデルを自動検索」ボタンをクリックすると、利用可能なモデル一覧が表示されます。</li>
+    <li>モデルを選択し、「💾 保存 & 接続テスト」をクリックします。</li>
+    <li>「✅ 保存＆テスト成功！」と表示されれば完了です。</li>
+  </ol>
+  <div class="tip">API キーが未設定の場合、画面上部に「⚙️からAPI設定をしてください」という黄色いバナーが表示されます。</div>
+
+  <h3>ポータル連携の設定</h3>
+  <ol class="steps-list">
+    <li>設定パネルの「ポータルURL」欄に、ポータルサイトのショップページURLを入力します。</li>
+    <li>「🔍 検証 & 保存」ボタンをクリックします。</li>
+    <li>「✅ 設定完了！店舗XXXX（キャストXX名検出）」と表示されれば完了です。</li>
+  </ol>
+
+  <h3>アカウント背景色の設定（任意）</h3>
+  <p>複数アカウントを管理する場合、アカウントごとに背景色を設定できます。</p>
+  <table class="info-table">
+    <tr><th>選択肢</th><td>なし / 黄色 / ピンク / 青 / 緑 / 紫 / オレンジ</td></tr>
+    <tr><th>効果</th><td>画面全体にうっすら色がつき、どのアカウントか一目で識別可能</td></tr>
+  </table>
+</div>
+
+<!-- ════════════ 2. メッセージプレビュー ════════════ -->
+<div class="section" id="preview">
+  <h2><span class="num">2</span> メッセージプレビュー</h2>
+  <p><strong>既読をつけずに</strong>メッセージの内容を確認できる機能です。</p>
+
+  <h3>使い方</h3>
+  <ol class="steps-list">
+    <li>左サイドバーのチャット一覧で、確認したい<strong>チャット行にマウスを乗せる</strong>だけです。</li>
+    <li>画面右下にプレビューウィンドウがスライドインし、受信メッセージが表示されます。</li>
+    <li>マウスをチャット行から外すと、プレビューは自動的に閉じます。</li>
+  </ol>
+
+  <div class="tip"><strong>ポイント:</strong> クリックする必要はありません。マウスを乗せるだけで表示されるため、高速で複数のメッセージを確認できます。</div>
+
+  <h3>表示位置</h3>
+  <table class="info-table">
+    <tr><th>表示場所</th><td>マウスカーソルの右下付近（画面端では自動調整）</td></tr>
+    <tr><th>アニメーション</th><td>右からスライドイン</td></tr>
+    <tr><th>既読</th><td>つきません</td></tr>
+  </table>
+</div>
+
+<!-- ════════════ 3. AI 予約自動抽出 ════════════ -->
+<div class="section" id="ai-extract">
+  <h2><span class="num">3</span> AI 予約自動抽出</h2>
+  <p>チャット履歴から予約情報を AI が自動で読み取り、定型文に埋め込みます。</p>
+
+  <h3>使い方</h3>
+  <ol class="steps-list">
+    <li>お客様とのチャット画面を開きます。</li>
+    <li>チャットエリア下部に表示される<strong>「予約確定」ボタン</strong>をクリックします。</li>
+    <li>AI がチャット履歴を解析し、以下の情報を自動抽出します。</li>
+    <li>抽出成功時はトースト通知が表示され、定型文に自動反映されます。</li>
+  </ol>
+
+  <h3>抽出される情報</h3>
+  <table class="info-table">
+    <tr><th>日時</th><td>月/日（曜日）HH:MM 形式</td></tr>
+    <tr><th>キャスト名</th><td>No. 付きで表示（例: No.12 あかり）</td></tr>
+    <tr><th>コース</th><td>分数で表示（+5分ボーナス対応）</td></tr>
+    <tr><th>指名種別</th><td><span class="badge-green">本(N) 指名</span> = リピーター / <span class="badge-pink">初(P) 指名</span> = 初回</td></tr>
+  </table>
+
+  <h3>抽出の流れ</h3>
+  <p>まずチャット内の定型パターン（■で始まる行）を検索します。見つからない場合は Gemini AI にフォールバックして解析します。</p>
+
+  <div class="warn"><strong>注意:</strong> API キーが未設定、またはレート制限中の場合は AI 抽出が使えません。手動入力タブに切り替えてください。</div>
+</div>
+
+<!-- ════════════ 4. 定型文テンプレート ════════════ -->
+<div class="section" id="template">
+  <h2><span class="num">4</span> 定型文テンプレート</h2>
+  <p>よく使うメッセージをワンクリックで送信できるボタン群です。</p>
+
+  <h3>テンプレートの場所</h3>
+  <p>チャット入力エリアの<strong>下部に常時表示</strong>されます。</p>
+
+  <h3>テンプレートの送信</h3>
+  <ol class="steps-list">
+    <li>送りたいテンプレートのボタンをクリックします。</li>
+    <li>入力欄にテンプレート文が自動入力されます。</li>
+    <li>変数（{名前} など）は自動的に置換されます。</li>
+    <li>内容を確認して送信します。</li>
+  </ol>
+
+  <h3>自動置換される変数</h3>
+  <table class="info-table">
+    <tr><th><code>{名前}</code></th><td>現在のお客様の名前に置換</td></tr>
+    <tr><th><code>{キャスト}</code></th><td>現在のチャットで話題のキャスト名に置換</td></tr>
+    <tr><th><code>[time_slot]</code></th><td>AI が提案した時間帯に置換（選択状態でハイライト）</td></tr>
+  </table>
+
+  <h3>並び替え</h3>
+  <p>ボタンを<strong>ドラッグ＆ドロップ</strong>で並び替えられます。順序は自動保存されます。</p>
+
+  <h3>ボタンの見方</h3>
+  <table class="info-table">
+    <tr><th>通常</th><td>枠線付きボタン</td></tr>
+    <tr><th>✨ 光るボタン</th><td>AI がこのテンプレートの使用を推奨（後述のAI自動サジェスト）</td></tr>
+    <tr><th>⚠️ 赤枠ボタン</th><td>時間帯の重複あり（「被り注意」表示）</td></tr>
+  </table>
+</div>
+
+<!-- ════════════ 5. 予約管理モーダル ════════════ -->
+<div class="section" id="modal">
+  <h2><span class="num">5</span> 予約管理モーダル</h2>
+  <p>全キャストの予約状況を一画面で管理できるメイン機能です。</p>
+
+  <h3>開き方</h3>
+  <p>画面上部メニューの <strong>📅 アイコン</strong>をクリックします。</p>
+
+  <h3>画面の見方</h3>
+  <p>予約は日付ごとにグループ化され、各日付内でキャスト別に4列グリッドで表示されます。</p>
+
+  <table class="info-table">
+    <tr><th style="background:#fff7ed;">オレンジ背景</th><td><strong>本日</strong>の予約ブロック</td></tr>
+    <tr><th style="background:#eff6ff;">ブルー背景</th><td><strong>明日</strong>の予約ブロック</td></tr>
+    <tr><th style="background:#f9fafb;">グレー背景</th><td>その他の日付</td></tr>
+  </table>
+
+  <h3>キャストブロック内の情報</h3>
+  <table class="info-table">
+    <tr><th>👩 キャスト名</th><td>ヘッダーに表示</td></tr>
+    <tr><th>シフト時間</th><td>本日 = 編集可能（30分刻み） / 明日 = ポータル同期値（読み取り専用）</td></tr>
+    <tr><th>予約カード</th><td>時間順に並び、顧客名・コース・指名種別を表示</td></tr>
+    <tr><th>空き時間</th><td>🕒 マークで空き時間を表示</td></tr>
+    <tr><th>調整ボタン</th><td>+5 / -5 / リセット で予約間のインターバルを調整</td></tr>
+  </table>
+
+  <h3>予約カードのステータス表示</h3>
+  <table class="info-table">
+    <tr><th>🏁 終了</th><td>予約時間が過ぎた予約（薄く・取り消し線表示）</td></tr>
+    <tr><th>💆‍♀️ 接客中</th><td>現在進行中（水色背景）</td></tr>
+    <tr><th>✅ 確認済</th><td>確認が完了した予約</td></tr>
+    <tr><th>⚠️ 45分前</th><td>開始45分前（黄色背景で点滅）</td></tr>
+    <tr><th>⏳ 待機中</th><td>まだ先の予約</td></tr>
+  </table>
+
+  <h3>予約を手動で追加する</h3>
+  <ol class="steps-list">
+    <li>日付ヘッダーの <strong>➕ ボタン</strong>をクリック（またはモーダル下部のフォーム）。</li>
+    <li>以下を入力します：日付 / 時間（30分刻み）/ キャスト名 / お客様名 / コース分数 / 指名種別。</li>
+    <li>「追加」ボタンをクリックして保存します。</li>
+  </ol>
+
+  <h3>予約を削除する</h3>
+  <p>予約カードの右上に表示される <strong>✕ ボタン</strong>をクリックします。</p>
+
+  <h3>シフト時間の編集（本日分のみ）</h3>
+  <ol class="steps-list">
+    <li>キャストブロックのシフト時間欄をクリックします。</li>
+    <li>開始・終了時間を30分刻みで選択します。</li>
+    <li>💾 ボタンで保存します。</li>
+  </ol>
+  <div class="note">明日のシフトはポータル同期から取得され、読み取り専用です。未取得の場合は「📡 未取得」バッジが表示されます。</div>
+</div>
+
+<!-- ════════════ 6. キャスト予約パネル ════════════ -->
+<div class="section" id="cast-panel">
+  <h2><span class="num">6</span> キャスト予約パネル</h2>
+  <p>チャット中にそのキャストの予約状況を確認できるパネルです。</p>
+
+  <h3>表示される場所</h3>
+  <p>チャット画面の<strong>メッセージエリア上部</strong>にポップアップ表示されます。AI がチャット内でキャスト名を検出すると自動的に表示されます。</p>
+
+  <h3>表示内容</h3>
+  <table class="info-table">
+    <tr><th>キャスト名</th><td>ヘッダーに大きく表示</td></tr>
+    <tr><th>直近の予約</th><td>時間順に一覧（スクロール対応）</td></tr>
+    <tr><th>この方のマーク</th><td>現在チャット中のお客様は青枠 +「(この方)」ラベルで強調</td></tr>
+    <tr><th>空き時間</th><td>予約と予約の間の空き時間を自動計算して表示</td></tr>
+    <tr><th>提案時間</th><td>最短で案内可能な時間をヘッダーに表示</td></tr>
+  </table>
+
+  <h3>操作</h3>
+  <table class="info-table">
+    <tr><th>予約カードをクリック</th><td>そのお客様のチャットに移動</td></tr>
+    <tr><th>空き枠バーをクリック</th><td>その時間を提案時間として選択（定型文に反映）</td></tr>
+    <tr><th>+5 / -5 / リセット</th><td>予約間のインターバルを調整</td></tr>
+  </table>
+
+  <div class="tip"><strong>活用例:</strong> お客様から「今日空いてますか？」と聞かれたら、パネルの空き枠バーをクリック → 定型文ボタンをクリックするだけで案内が完了します。</div>
+</div>
+
+<!-- ════════════ 7. ポータルシフト自動同期 ════════════ -->
+<div class="section" id="shift-sync">
+  <h2><span class="num">7</span> ポータル シフト自動同期</h2>
+  <p>ポータルサイトのシフト情報を自動的に取り込みます。</p>
+
+  <h3>自動同期</h3>
+  <p>ページ読み込み時に、<strong>本日と明日のシフトを自動取得</strong>します（未取得の場合のみ）。日付が変わると自動リセットされ、翌日に再取得します。</p>
+
+  <h3>手動同期</h3>
+  <ol class="steps-list">
+    <li>予約管理モーダル（📅）を開きます。</li>
+    <li>ヘッダーの <strong>📡 ボタン</strong>をクリックします。</li>
+    <li>「検証中...」と表示された後、「✅ 店舗 XXXX」のトーストが出れば完了です。</li>
+  </ol>
+
+  <h3>同期される情報</h3>
+  <table class="info-table">
+    <tr><th>シフト開始時間</th><td>各キャストの出勤時間</td></tr>
+    <tr><th>シフト終了時間</th><td>各キャストの退勤時間</td></tr>
+    <tr><th>未登録キャスト</th><td>ポータルに存在するが拡張機能に未登録のキャストは自動追加</td></tr>
+  </table>
+
+  <div class="note">深夜跨ぎ（例：22:00〜翌3:00）にも対応しています。</div>
+</div>
+
+<!-- ════════════ 8. AI 自動サジェスト ════════════ -->
+<div class="section" id="ai-suggest">
+  <h2><span class="num">8</span> AI 自動サジェスト</h2>
+  <p>チャットの文脈を AI がリアルタイムに読み取り、最適なテンプレートと時間を提案します。</p>
+
+  <h3>仕組み</h3>
+  <p>チャット画面を開くと、AI がバックグラウンドで会話内容を解析します。お客様の意図を分類し、最適な対応を提案します。</p>
+
+  <h3>意図の分類</h3>
+  <table class="info-table">
+    <tr><th>AVAILABILITY</th><td>空き状況の問い合わせ → 空き時間案内テンプレートを推奨</td></tr>
+    <tr><th>BOOKED</th><td>予約確定 → 予約確認テンプレートを推奨</td></tr>
+    <tr><th>CONFIRM</th><td>確認・変更 → 確認テンプレートを推奨</td></tr>
+    <tr><th>CANCEL</th><td>キャンセル → キャンセル対応テンプレートを推奨</td></tr>
+    <tr><th>OTHER</th><td>上記以外 → サジェストなし</td></tr>
+  </table>
+
+  <h3>見た目でわかるサイン</h3>
+  <table class="info-table">
+    <tr><th>✨ 光るボタン</th><td>AI が推奨するテンプレートが光って目立ちます</td></tr>
+    <tr><th>時間バッジ</th><td>ボタンの上に「✨ HH:MM 〜」と最短案内時間を表示</td></tr>
+    <tr><th>⚠️ 赤い光</th><td>提案時間に重複がある場合、赤く警告表示</td></tr>
+  </table>
+
+  <div class="tip">サジェスト結果はお客様ごとにキャッシュされるため、キャスト切替時も即座に復元されます。</div>
+</div>
+
+<!-- ════════════ 9. ダブルブッキング防止 ════════════ -->
+<div class="section" id="double-booking">
+  <h2><span class="num">9</span> ダブルブッキング防止</h2>
+  <p>予約時間の重複を自動で検出し、視覚的に警告します。</p>
+
+  <h3>検出される重複</h3>
+  <table class="info-table">
+    <tr><th>キャスト被り</th><td>同じキャストに同じ時間帯の予約が入った場合</td></tr>
+    <tr><th>お客様被り</th><td>同じお客様が同じ時間帯に別キャストを予約した場合</td></tr>
+  </table>
+
+  <h3>警告の表示</h3>
+  <table class="info-table">
+    <tr><th>予約管理モーダル</th><td>該当カードに<strong>赤枠</strong> + <span class="badge-red">⚠️ 被り注意</span> バッジ</td></tr>
+    <tr><th>キャスト予約パネル</th><td>同様に赤枠 + 警告バッジ</td></tr>
+    <tr><th>定型文ボタン</th><td>提案テンプレートが赤い光で警告</td></tr>
+  </table>
+
+  <div class="warn"><strong>重要:</strong> 警告は表示のみで、保存はブロックしません。確認ダイアログが表示されるので、意図的な場合は「続行」で進められます。</div>
+</div>
+
+<!-- ════════════ 10. コース時間の警告 ════════════ -->
+<div class="section" id="course-warn">
+  <h2><span class="num">10</span> コース時間の警告</h2>
+  <p>予約入力時に、シフトとの整合性をリアルタイムでチェックします。</p>
+
+  <h3>表示される警告</h3>
+  <table class="info-table">
+    <tr><th>初指名60分超</th><td>初指名なのに60分を超えるコースが入力された場合に注意喚起</td></tr>
+    <tr><th>シフト終了超過</th><td>「シフト終了後です。HH:MM までしか案内できません」と表示</td></tr>
+    <tr><th>残り時間不足</th><td>「シフト終了まであと○分」と提案</td></tr>
+  </table>
+
+  <div class="note"><strong>設計方針:</strong> 警告は参考情報であり、保存をブロックしません。現場の判断を最優先しています。</div>
+</div>
+
+<!-- ════════════ 11. 予約満了トグル ════════════ -->
+<div class="section" id="full-toggle">
+  <h2><span class="num">11</span> 予約満了トグル</h2>
+  <p>キャストの受付状況をワンクリックで切り替えます。</p>
+
+  <h3>使い方</h3>
+  <p>予約管理モーダルの各キャストブロック右下にあるボタンをクリックします。</p>
+
+  <h3>状態</h3>
+  <table class="info-table">
+    <tr><th><span class="badge-green">受付中</span></th><td>予約を受け付けている状態（デフォルト）</td></tr>
+    <tr><th><span class="badge-red">満了</span></th><td>予約がいっぱいの状態（赤背景で光る表示）</td></tr>
+    <tr><th><span class="badge-gray">時間外</span></th><td>シフト外の時間帯（グレー・操作不可）</td></tr>
+  </table>
+
+  <h3>自動リセット</h3>
+  <table class="info-table">
+    <tr><th>翌日自動リセット</th><td>日付が変わると全キャスト「受付中」に自動復帰</td></tr>
+    <tr><th>予約削除時</th><td>最後の予約を削除すると自動で「受付中」に復帰</td></tr>
+  </table>
+</div>
+
+<!-- ════════════ 12. 予約データ同期 ════════════ -->
+<div class="section" id="data-sync">
+  <h2><span class="num">12</span> 予約データ同期</h2>
+  <p>チャット一覧を自動スキャンし、過去3日間の予約データをまとめて取り込みます。</p>
+
+  <h3>使い方</h3>
+  <ol class="steps-list">
+    <li>予約管理モーダル（📅）を開きます。</li>
+    <li>ヘッダーの <strong>🔄 ボタン</strong>をクリックします。</li>
+    <li>全画面オーバーレイが表示され、スキャンが始まります（「予約データを同期中... (X件目)」）。</li>
+    <li>完了すると「✅ 同期完了: 新規X件取得」とトースト通知が表示されます。</li>
+    <li>元のチャットに自動的に戻ります。</li>
+  </ol>
+
+  <h3>仕様</h3>
+  <table class="info-table">
+    <tr><th>対象</th><td>過去3日以内のチャット</td></tr>
+    <tr><th>重複チェック</th><td>既存の予約と重複するデータは自動スキップ</td></tr>
+    <tr><th>中断</th><td>スキャン中に「キャンセル」ボタンで中止可能</td></tr>
+  </table>
+
+  <div class="warn"><strong>注意:</strong> スキャン中はチャット一覧を自動でスクロール・クリックするため、完了まで他の操作は控えてください。</div>
+</div>
+
+<!-- ════════════ 13. キャンセル文脈検出 ════════════ -->
+<div class="section" id="cancel-detect">
+  <h2><span class="num">13</span> キャンセル文脈検出</h2>
+  <p>キャンセル・当欠のメッセージを自動で検出し、誤登録を防ぎます。</p>
+
+  <h3>検出キーワード</h3>
+  <p>以下のキーワードがチャット内に含まれる場合、自動的に検出されます。</p>
+  <p>
+    <span class="badge-gray">当欠</span>
+    <span class="badge-gray">キャンセル</span>
+    <span class="badge-gray">見送り</span>
+    <span class="badge-gray">やめ</span>
+  </p>
+
+  <h3>効果</h3>
+  <table class="info-table">
+    <tr><th>予約データ同期時</th><td>キャンセル済みの予約を再登録しない</td></tr>
+    <tr><th>対応済みチャット</th><td>ステータスが「対応済み」のチャットは予約追加をスキップ</td></tr>
+  </table>
+</div>
+
+<!-- ════════════ 14. UI カスタマイズ ════════════ -->
+<div class="section" id="ui-custom">
+  <h2><span class="num">14</span> UI カスタマイズ</h2>
+  <p>画面表示を自分好みに調整できる機能です。</p>
+
+  <h3>チャット文字サイズの変更</h3>
+  <p>チャットエリア右上の <strong>「文字 ＋ ー」コントロール</strong> で調整します。</p>
+  <table class="info-table">
+    <tr><th>＋ ボタン</th><td>10% 拡大</td></tr>
+    <tr><th>ー ボタン</th><td>10% 縮小</td></tr>
+    <tr><th>% 表示をクリック</th><td>100% にリセット</td></tr>
+    <tr><th>範囲</th><td>50% 〜 200%</td></tr>
+  </table>
+  <div class="tip">設定は自動保存されるため、次回以降も同じサイズで表示されます。</div>
+
+  <h3>サイドバー幅の変更</h3>
+  <table class="info-table">
+    <tr><th>操作</th><td>サイドバーの右端を<strong>ドラッグ</strong>して幅を変更</td></tr>
+    <tr><th>範囲</th><td>52px（アイコンのみ）〜 500px</td></tr>
+    <tr><th>保存</th><td>自動保存</td></tr>
+  </table>
+
+  <h3>左ナビ・ヘッダーの自動折りたたみ</h3>
+  <table class="info-table">
+    <tr><th>動作</th><td>不要な左ナビとヘッダーを自動的に折りたたみ、チャットエリアを最大化</td></tr>
+    <tr><th>展開方法</th><td>折りたたまれたエリアにマウスを乗せると一時的に展開</td></tr>
+  </table>
+</div>
+
+<!-- ════════════ 15. トラブルシューティング ════════════ -->
+<div class="section" id="trouble">
+  <h2><span class="num">15</span> トラブルシューティング</h2>
+
+  <h3>よくある問題と対処法</h3>
+
+  <table class="info-table" style="width:100%;">
+    <tr>
+      <th style="width:30%;">黄色いバナーが消えない</th>
+      <td>⚙️ から API キーを設定してください。キーが無効な場合も表示されます。</td>
+    </tr>
+    <tr>
+      <th>AI 抽出が動かない</th>
+      <td>API キーの有効期限を確認。設定パネルで「💾 保存 & 接続テスト」を実行してください。</td>
+    </tr>
+    <tr>
+      <th>「API制限中」と表示される</th>
+      <td>Gemini API のレート制限です。カウントダウンが終わるまで待つか、手動入力に切り替えてください。</td>
+    </tr>
+    <tr>
+      <th>「🔑 APIキーが無効です」</th>
+      <td>API キーが失効しています。Google AI Studio で新しいキーを発行し、再設定してください。</td>
+    </tr>
+    <tr>
+      <th>ポータル同期が失敗する</th>
+      <td>ポータル URL を再確認し、「🔍 検証 & 保存」で再テストしてください。</td>
+    </tr>
+    <tr>
+      <th>明日のシフトが「📡 未取得」</th>
+      <td>📡 ボタンで手動同期するか、ページをリロードしてください。</td>
+    </tr>
+    <tr>
+      <th>プレビューが表示されない</th>
+      <td>拡張機能を一度無効にして再度有効にするか、ページをリロードしてください。</td>
+    </tr>
+    <tr>
+      <th>予約データが消えた</th>
+      <td>Chrome の拡張機能データをクリアした可能性があります。🔄 ボタンで再同期してください。</td>
+    </tr>
+  </table>
+
+  <h3>操作のコツ</h3>
+  <div class="tip">
+    <strong>困ったらまずページをリロード（F5）</strong> — 多くの表示系の問題はリロードで解消します。
+  </div>
+</div>
+
+</div><!-- /.container -->
+</body>
+</html>
